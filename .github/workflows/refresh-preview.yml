@@ -31,8 +31,10 @@ jobs:
           npm install --no-save playwright
           npx playwright install --with-deps chromium
 
-      - name: Capture the live widget
+      - name: Capture the live widget and upscale posters
         run: node scripts/capture-preview.mjs
+        env:
+          FAL_KEY: ${{ secrets.FAL_KEY }}
 
       - name: Refresh preview URL cache key
         run: |

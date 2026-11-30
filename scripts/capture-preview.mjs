@@ -76,7 +76,7 @@ try {
   if (falKey) {
     const posterUrls = await page.locator("#mdl_widget_DvJQ2p .mdlw-cover-DvJQ2p img").evaluateAll(
       imgs => [...new Set(imgs.map(img => img.currentSrc || img.src).filter(Boolean))]
-    );
+    ).slice(0, 2);
     for (const originalUrl of posterUrls) {
       try {
         const enhancedUrl = await upscaleImage(originalUrl);

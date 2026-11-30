@@ -1,6 +1,64 @@
 import { chromium } from "playwright";
 
 const url = "https://nixex7.github.io/mdl-live-widget/";
+const falKey = process.env.FAL_KEY;
+
+async function upscaleImage(imageUrl) {
+  const submit = await fetch("https://queue.fal.run/fal-ai/seedvr/upscale/image", {
+    method: "POST",
+    headers: {
+      "Authorization": `Key ${falKey}`,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      image_url: imageUrl,
+      upscale_mode: "factor",
+      upscale_factor: 2,
+      enable_safety_checker: true,
+      noise_scale: 0.1,
+      output_format: "jpg"
+    })
+  });
+
+  if (!submit.ok) {
+    throw new Error(`fal submission failed (${submit.status}): ${await submit.text()}`);
+  }
+
+  const job = await submit.json();
+  if (!job.status_url || !job.response_url) {
+    throw new Error("fal did not return the expected job URLs.");
+  }
+
+  const deadline = Date.now() + 110000;
+  while (Date.now() < deadline) {
+    const statusResponse = await fetch(job.status_url, {
+      headers: { "Authorization": `Key ${falKey}` }
+    });
+    if (!statusResponse.ok) {
+      throw new Error(`fal status check failed (${statusResponse.status}).`);
+    }
+    const status = await statusResponse.json();
+
+    if (status.status === "COMPLETED") {
+      const resultResponse = await fetch(job.response_url, {
+        headers: { "Authorization": `Key ${falKey}` }
+      });
+      if (!resultResponse.ok) {
+        throw new Error(`fal result fetch failed (${resultResponse.status}).`);
+      }
+      const result = await resultResponse.json();
+      const output = result.images?.[0]?.url;
+      if (!output) throw new Error("fal completed without returning an image URL.");
+      return output;
+    }
+    if (status.status === "FAILED") {
+      throw new Error("fal image upscaling job failed.");
+    }
+    await new Promise(resolve => setTimeout(resolve, 2500));
+  }
+  throw new Error("fal image upscaling timed out.");
+}
+
 const browser = await chromium.launch({ headless: true });
 try {
   const page = await browser.newPage({
@@ -15,7 +73,29 @@ try {
     timeout: 120000
   });
 
-  // Keep the existing widget design, but widen its frame for a social preview.
+  if (falKey) {
+    const posterUrls = await page.locator("#mdl_widget_DvJQ2p .mdlw-cover-DvJQ2p img").evaluateAll(
+      imgs => [...new Set(imgs.map(img => img.currentSrc || img.src).filter(Boolean))]
+    );
+    for (const originalUrl of posterUrls) {
+      try {
+        const enhancedUrl = await upscaleImage(originalUrl);
+        await page.locator("#mdl_widget_DvJQ2p .mdlw-cover-DvJQ2p img").evaluateAll((imgs, data) => {
+          for (const img of imgs) {
+            if ((img.currentSrc || img.src) === data.originalUrl || img.src === data.originalUrl) {
+              img.src = data.enhancedUrl;
+            }
+          }
+        }, { originalUrl, enhancedUrl });
+        console.log("Upscaled one current drama poster 2x.");
+      } catch (error) {
+        console.warn("Poster upscale skipped; original poster will be used:", error.message);
+      }
+    }
+  } else {
+    console.warn("FAL_KEY is unavailable; capturing original posters.");
+  }
+
   await page.addStyleTag({
     content: `
       html, body { width: 1200px !important; min-height: 630px !important; }

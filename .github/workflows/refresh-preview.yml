@@ -1,0 +1,46 @@
+name: Refresh Reddit preview image
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "7,37 * * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-reddit-preview
+  cancel-in-progress: true
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Playwright
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Capture the live widget
+        run: node scripts/capture-preview.mjs
+
+      - name: Refresh preview URL cache key
+        run: |
+          stamp=$(date -u +%s)
+          sed -i -E "s#(preview\\.png)(\\?v=[0-9]+)?#\\1?v=$stamp#g" index.html
+
+      - name: Commit updated preview
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add preview.png index.html
+          git diff --cached --quiet || git commit -m "Refresh live widget social preview"
+          git push

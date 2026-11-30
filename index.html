@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta http-equiv="refresh" content="1800">
-  <meta name="theme-color" content="#273A38">
+  <meta name="theme-color" content="#002b20">
   <title>Nixex7 · Currently Watching</title>
-  <meta name="description" content="Nixex7's MyDramaList Currently Watching list, with drama posters, episode progress and ratings.">
+  <meta name="description" content="Nixex7's MyDramaList Currently Watching list, with original drama posters, episode progress and ratings.">
   <link rel="canonical" href="https://nixex7.github.io/mdl-live-widget/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MyDramaList · Nixex7">
@@ -14,59 +14,165 @@
   <meta property="og:description" content="My current dramas, episode progress and ratings — refreshed every 30 minutes.">
   <meta property="og:url" content="https://nixex7.github.io/mdl-live-widget/">
   <meta property="og:image" content="https://nixex7.github.io/mdl-live-widget/preview.png?v=1796045033">
-  <meta property="og:image:alt" content="Live screenshot of Nixex7's MyDramaList Currently Watching widget">
+  <meta property="og:image:alt" content="Emerald green and gold Currently Watching list for Nixex7">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Nixex7 · Currently Watching">
-  <meta name="twitter:description" content="MyDramaList watching list with drama posters, progress and ratings.">
+  <meta name="twitter:description" content="MyDramaList watching list with original drama posters, progress and ratings.">
   <meta name="twitter:image" content="https://nixex7.github.io/mdl-live-widget/preview.png?v=1796045033">
   <style>
-    :root{color-scheme:dark;--bg:#273A38;--panel:#304541;--line:#52645f;--gold:#ffd600;--link:#e2c65d;--muted:#b8c8c2}
+    :root{
+      color-scheme:dark;
+      --bg:#002b20;
+      --panel:#003326;
+      --line:#c69b3c;
+      --gold:#f4c65e;
+      --gold-bright:#ffe29a;
+      --white:#f7f4eb;
+      --muted:#c6d2ca;
+    }
     *{box-sizing:border-box}
-    body{margin:0;padding:18px;background:transparent;color:#f4f5f4;font:14px/1.5 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
-    .shell{max-width:560px;margin:0 auto;padding:17px;background:var(--bg);border:1px solid var(--line);border-radius:13px;box-shadow:0 10px 28px #0003}
-    .top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:13px;border-bottom:1px solid #ffffff25}
-    h1{font-size:19px;line-height:1.2;margin:0;font-weight:750;letter-spacing:.02em}
-    .sub{font-size:10px;letter-spacing:.16em;color:var(--muted);margin-top:5px}
-    .live{white-space:nowrap;border-radius:99px;background:#38544d;padding:6px 9px;color:#b8e4ce;font-size:10px}
-    a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
-    #mdl_widget_DvJQ2p{margin-top:3px}
-    .mdlw-container-DvJQ2p{font-size:14px;padding:0;border:0;border-radius:0;background:transparent}
-    .mdlw-header-DvJQ2p{font-size:0;margin:0;padding:0;height:0;overflow:hidden}
-    .mdlw-item-DvJQ2p{display:block;position:relative;padding:15px 0;overflow:hidden;border-bottom:1px solid #ffffff20}
-    .mdlw-container-DvJQ2p a{color:var(--link);text-decoration:none}
-    .mdlw-cover-DvJQ2p{width:132px;height:183px;float:left;margin-right:14px;display:block;overflow:hidden;border-radius:6px;background:#40534e}
-    .mdlw-cover-DvJQ2p>a{width:100%;display:block}
-    .mdlw-cover-DvJQ2p img{width:100%;height:100%;object-fit:cover;display:block}
-    .mdlw-content-DvJQ2p{margin-left:146px;min-height:183px}
-    .mdlw-title-DvJQ2p{font-weight:700;line-height:1.45}
-    .mdlw-title-DvJQ2p .mdlw-ep-seen{font-weight:400;padding-left:3px;color:var(--muted);font-size:12px}
-    .mdlw-star-DvJQ2p{width:70px;color:#64716d;overflow:hidden;position:relative;display:inline-block;font-style:normal;font-weight:normal;line-height:17px;letter-spacing:1px}
+    body{
+      margin:0;padding:18px;
+      background:transparent;color:var(--white);
+      font:16px/1.5 Georgia,"Times New Roman",serif;
+    }
+    .shell{
+      width:100%;max-width:900px;margin:0 auto;padding:24px 28px 18px;
+      background:linear-gradient(145deg,#003326 0%,#001f18 100%);
+      border:2px solid var(--line);border-radius:22px;
+      box-shadow:0 12px 34px #0006,inset 0 0 0 1px #f4d17a35;
+    }
+    .top{
+      display:flex;justify-content:space-between;align-items:center;gap:18px;
+      padding:0 0 20px;border-bottom:3px solid var(--gold);
+    }
+    h1{
+      margin:0;font-family:Georgia,"Times New Roman",serif;
+      font-size:clamp(34px,5.3vw,58px);line-height:1.05;
+      font-weight:700;letter-spacing:-.035em;color:var(--white);
+    }
+    h1 span{color:var(--gold)}
+    .sub{
+      margin-top:9px;font:italic 13px/1.3 Arial,sans-serif;
+      letter-spacing:.24em;color:#d4ddd7;
+    }
+    .live{
+      flex:0 0 auto;white-space:nowrap;border:2px solid var(--gold);
+      border-radius:99px;padding:8px 15px;color:var(--white);
+      font:13px/1.2 Arial,sans-serif;letter-spacing:.06em;
+    }
+    .live:before{content:"●";color:#45e98a;margin-right:8px}
+    a{color:var(--gold-bright);text-decoration:none}
+    a:hover{text-decoration:underline}
+    #mdl_widget_DvJQ2p{margin-top:8px}
+    .mdlw-container-DvJQ2p{
+      padding:0;border:0;border-radius:0;background:transparent;
+      color:var(--white);font-family:Georgia,"Times New Roman",serif;
+      font-size:17px;
+    }
+    .mdlw-header-DvJQ2p{
+      height:0;overflow:hidden;margin:0;padding:0;border:0;font-size:0;
+    }
+    .mdlw-item-DvJQ2p{
+      display:block;position:relative;overflow:hidden;
+      padding:22px 0;border-bottom:2px solid #c69b3c80;
+      min-height:0;
+    }
+    .mdlw-container-DvJQ2p a{color:var(--gold-bright);text-decoration:none}
+    .mdlw-cover-DvJQ2p{
+      float:left;display:block;overflow:hidden;
+      width:250px;height:340px;margin:0 28px 0 0;
+      border:2px solid var(--gold);border-radius:12px;
+      background:#123d31;box-shadow:0 5px 16px #0007;
+    }
+    .mdlw-cover-DvJQ2p>a{display:block;width:100%;height:100%}
+    .mdlw-cover-DvJQ2p img{
+      display:block;width:100%;height:100%;object-fit:cover;
+    }
+    .mdlw-content-DvJQ2p{
+      margin-left:278px;min-height:340px;padding:12px 0 5px;
+    }
+    .mdlw-title-DvJQ2p{
+      color:var(--white);font-family:Georgia,"Times New Roman",serif;
+      font-size:clamp(22px,3.2vw,34px);font-weight:700;line-height:1.2;
+      margin:0 0 18px;
+    }
+    .mdlw-title-DvJQ2p a{color:var(--white)!important}
+    .mdlw-title-DvJQ2p .mdlw-ep-seen{
+      display:inline-block;padding-left:5px;color:var(--muted);
+      font:17px/1.4 Arial,sans-serif;
+    }
+    .mdlw-star-DvJQ2p{
+      width:90px;color:#52665e;overflow:hidden;position:relative;
+      display:inline-block;font-style:normal;font-weight:normal;
+      line-height:22px;letter-spacing:2px;font-size:20px;
+    }
     .mdlw-star-DvJQ2p:before{content:"★★★★★"}
-    .mdlw-star-DvJQ2p .mdlw-fill-DvJQ2p{max-width:70px;color:var(--gold);position:absolute;overflow:hidden;top:0;left:0}
+    .mdlw-star-DvJQ2p .mdlw-fill-DvJQ2p{
+      max-width:90px;color:var(--gold);position:absolute;
+      overflow:hidden;top:0;left:0;
+    }
     .mdlw-star-DvJQ2p .mdlw-fill-DvJQ2p:before{content:"★★★★★"}
-    .mdlw-rating-DvJQ2p{padding-left:5px;color:#fff}
-    .mdlw-time-DvJQ2p{color:var(--muted);font-size:11px;margin-top:7px}
-    .mdlw-btn-DvJQ2p{display:block;text-align:center;background:var(--link);color:#273A38!important;padding:12px;margin-top:15px;border-radius:7px;font-weight:750}
-    .foot{display:flex;justify-content:space-between;gap:10px;margin-top:12px;color:var(--muted);font-size:10px}
-    @media(max-width:420px){body{padding:8px}.shell{padding:12px}.mdlw-cover-DvJQ2p{width:108px;height:150px}.mdlw-content-DvJQ2p{margin-left:120px;min-height:150px}.mdlw-title-DvJQ2p{font-size:13px}}
+    .mdlw-rating-DvJQ2p{
+      padding-left:8px;color:var(--white);
+      font:22px/1.3 Arial,sans-serif;
+    }
+    .mdlw-time-DvJQ2p{
+      color:var(--muted);font:13px/1.5 Arial,sans-serif;margin-top:10px;
+    }
+    .mdlw-btn-DvJQ2p{
+      display:block;text-align:center;background:linear-gradient(90deg,var(--gold),var(--gold-bright));
+      color:#002b20!important;padding:13px 18px;margin-top:18px;
+      border-radius:8px;font:700 14px/1.2 Arial,sans-serif;
+    }
+    .foot{
+      display:flex;justify-content:space-between;align-items:center;
+      gap:12px;margin-top:17px;padding-top:14px;
+      border-top:2px solid var(--gold);color:var(--muted);
+      font:13px/1.4 Arial,sans-serif;
+    }
+    @media(max-width:650px){
+      body{padding:7px}
+      .shell{padding:15px 13px 12px;border-radius:15px}
+      .top{padding-bottom:14px}
+      h1{font-size:clamp(27px,7vw,39px)}
+      .sub{font-size:9px;letter-spacing:.16em}
+      .live{font-size:10px;padding:7px 9px}
+      .mdlw-item-DvJQ2p{padding:15px 0}
+      .mdlw-cover-DvJQ2p{width:clamp(116px,34vw,185px);height:clamp(164px,48vw,255px);margin-right:14px}
+      .mdlw-content-DvJQ2p{margin-left:calc(clamp(116px,34vw,185px) + 14px);min-height:clamp(164px,48vw,255px);padding:4px 0}
+      .mdlw-title-DvJQ2p{font-size:clamp(17px,4vw,25px);margin-bottom:10px}
+      .mdlw-title-DvJQ2p .mdlw-ep-seen{font-size:12px}
+      .mdlw-rating-DvJQ2p{font-size:17px}
+      .mdlw-star-DvJQ2p{font-size:16px;line-height:19px;width:76px}
+      .mdlw-star-DvJQ2p .mdlw-fill-DvJQ2p{max-width:76px}
+      .foot{font-size:10px}
+    }
+    @media(max-width:360px){
+      .mdlw-cover-DvJQ2p{width:105px;height:148px;margin-right:11px}
+      .mdlw-content-DvJQ2p{margin-left:116px;min-height:148px}
+    }
   </style>
 </head>
 <body>
   <main class="shell">
     <header class="top">
-      <div><h1>Currently Watching</h1><div class="sub">MYDRAMALIST · NIXEX7</div></div>
-      <span class="live">● LIVE LIST</span>
+      <div>
+        <h1>Currently <span>Watching</span></h1>
+        <div class="sub">MYDRAMALIST · NIXEX7</div>
+      </div>
+      <span class="live">LIVE LIST</span>
     </header>
     <div id="mdl_widget_DvJQ2p">
       <div class="mdlw-container-DvJQ2p">
-        <div style="padding:20px 0;color:#b8c8c2;text-align:center">Loading Nixex7's MyDramaList watching list…</div>
+        <div style="padding:24px 0;color:#c6d2ca;text-align:center">Loading Nixex7's MyDramaList watching list…</div>
       </div>
     </div>
     <div class="foot">
-      <span>Refreshes every 30 minutes</span>
+      <span>↻ &nbsp; Refreshes every 30 minutes</span>
       <a href="https://mydramalist.com/dramalist/Nixex7/watching" target="_blank" rel="noopener">Open full list ↗</a>
     </div>
   </main>

@@ -1,6 +1,11 @@
 name: Sync MyDramaList favorites
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/sync-favorites.mjs'
+      - '.github/workflows/sync-favorites.yml'
   workflow_dispatch:
   schedule:
     - cron: "*/15 * * * *"

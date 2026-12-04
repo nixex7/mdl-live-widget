@@ -118,7 +118,10 @@ try {
     `
   });
 
-  await page.waitForTimeout(1500);
+  await page.evaluate(async () => { await document.fonts.load('18px "Kristen ITC"'); await document.fonts.ready; });
+  const fontLoaded = await page.evaluate(() => document.fonts.check('18px "Kristen ITC"'));
+  if (!fontLoaded) throw new Error("Kristen ITC did not load; refusing to capture a fallback font.");
+  await page.waitForTimeout(500);
   await page.screenshot({
     path: "preview.png",
     type: "png",

@@ -12,24 +12,18 @@ on:
 
 permissions:
   contents: write
-
 concurrency:
   group: sync-mdl-favorites
   cancel-in-progress: false
-
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Install Playwright and Chromium
-        run: |
-          npm install --no-save playwright
-          npx playwright install --with-deps chromium
       - name: Read public MyDramaList list
         run: node scripts/sync-favorites.mjs
       - name: Publish changed favorites

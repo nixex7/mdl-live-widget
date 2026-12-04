@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="refresh" content="300">
+<title>Mis 10 favoritos · MyDramaList</title>
+<style>
+:root{color-scheme:dark;--ink:#183f5b;--blue:#d9eff8;--edge:#fff}
+*{box-sizing:border-box}
+body{margin:0;padding:18px;background:linear-gradient(145deg,#142f3d,#315d70 55%,#172f3b);font-family:Georgia,serif;color:#18384b}
+.shell{max-width:900px;margin:auto;padding:18px;background:linear-gradient(145deg,#e8f7fc,#c4e3ef);border:5px double #fff;border-radius:20px;box-shadow:0 12px 35px #0007}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 14px}
+h1{font-size:20px;font-weight:normal;margin:0;letter-spacing:.2px}
+.status{font:10px Georgia,serif;color:#41677a;white-space:nowrap}
+.list{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.item{display:flex;align-items:center;gap:10px;min-width:0;min-height:76px;padding:6px;background:#f7fcfe;border:1px solid #fff;border-radius:11px;box-shadow:0 2px 7px #315d7020}
+.poster{width:82px;height:62px;flex:0 0 82px;object-fit:cover;border-radius:6px;background:#c8e1ec}
+.title{font:11px/1.25 Georgia,serif;color:#193d53;overflow-wrap:anywhere}
+.item a{color:inherit;text-decoration:none}
+.item a:hover .title{text-decoration:underline}
+.message{grid-column:1/-1;text-align:center;padding:24px 12px;color:#42677a;font:12px Georgia,serif}
+footer{text-align:center;margin-top:12px;font:9px Georgia,serif;color:#547487}
+@media(max-width:560px){body{padding:9px}.shell{padding:12px}.list{grid-template-columns:1fr;gap:7px}.item{min-height:68px}.poster{width:76px;height:56px;flex-basis:76px}h1{font-size:18px}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header><h1>Mis 10 favoritos</h1><span class="status" id="status">Cargando lista…</span></header>
+<section class="list" id="list" aria-live="polite"><div class="message">Cargando tus favoritos de MyDramaList…</div></section>
+<footer>MyDramaList · Lista sincronizada automáticamente</footer>
+</main>
+<script>
+(async()=>{
+ const list=document.getElementById('list'),status=document.getElementById('status');
+ try{
+  const response=await fetch('./data.json?v='+Date.now(),{cache:'no-store'});
+  if(!response.ok)throw new Error('Todavía no hay datos sincronizados.');
+  const data=await response.json();
+  const items=(data.items||[]).slice(0,10);
+  if(!items.length)throw new Error(data.message||'No se encontraron títulos en la lista pública.');
+  list.innerHTML='';
+  for(const item of items){
+   const card=document.createElement('article');card.className='item';
+   const a=document.createElement('a');a.href=item.url||'https://mydramalist.com/list/LlPBqrML';a.target='_blank';a.rel='noopener noreferrer';
+   const img=document.createElement('img');img.className='poster';img.loading='lazy';img.alt='';img.src=item.image||'';img.onerror=()=>{img.style.visibility='hidden'};
+   const title=document.createElement('div');title.className='title';title.textContent=item.title||'Sin título';
+   a.append(img,title);card.append(a);list.append(card);
+  }
+  status.textContent='10 favoritos · actualizado '+(data.updated||'');
+ }catch(error){list.innerHTML='';const m=document.createElement('div');m.className='message';m.textContent=error.message;list.append(m);status.textContent='Sincronización pendiente'}
+})();
+</script>
+</body>
+</html>

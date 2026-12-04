@@ -1,50 +1,24 @@
-import { chromium } from "playwright";
 import fs from "node:fs/promises";
-
 const source = "https://mydramalist.com/list/LlPBqrML";
-const browser = await chromium.launch({ headless: true });
-try {
-  const page = await browser.newPage({ userAgent: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36" });
-  await page.goto(source, { waitUntil: "domcontentloaded", timeout: 90000 });
-  await page.waitForTimeout(3500);
-  const result = await page.evaluate(() => {
-    const clean = value => (value || "").replace(/\\s+/g, " ").trim();
-    const found = [];
-    const seen = new Set();
-    const images = [...document.images];
-    for (const img of images) {
-      const image = img.currentSrc || img.src || img.getAttribute("data-src") || "";
-      if (!image || !/(mydramalist|mydramalist\.com|mdlcdn)/i.test(image) && !/\.(jpg|jpeg|png|webp)(\?|$)/i.test(image)) continue;
-      let node = img;
-      let anchor = img.closest("a[href]");
-      let title = clean(img.alt);
-      for (let depth = 0; depth < 6 && node; depth++, node = node.parentElement) {
-        if (!anchor && node.querySelector) anchor = node.querySelector("a[href]");
-        const text = clean(node.innerText);
-        if ((!title || title.length < 2) && text && text.length < 180) title = text;
-        if (title && title.length > 120) title = title.slice(0,120);
-        if (title && anchor) break;
-      }
-      const href = anchor?.href || "";
-      if (!title || !href || !/^https?:\/\/(www\.)?mydramalist\.com\//i.test(href)) continue;
-      if (/\/list\//i.test(href) || /^(home|mydramalist)$/i.test(title)) continue;
-      const key = href.split("?")[0];
-      if (seen.has(key)) continue;
-      seen.add(key);
-      found.push({ title, url: key, image });
-    }
-    return found.slice(0,10);
-  });
-  if (result.length === 0) {
-    const title = await page.title();
-    throw new Error("No se pudieron extraer títulos de la lista pública. Página: " + title + ". Puede que MyDramaList haya cambiado su estructura o bloqueado el acceso.");
-  }
-  await fs.mkdir("favorites", { recursive: true });
-  await fs.writeFile("favorites/data.json", JSON.stringify({
-    source, updated: new Date().toISOString().replace("T"," ").slice(0,16) + " UTC",
-    items: result
-  }, null, 2) + "\n");
-  console.log("Saved " + result.length + " favorite titles.");
-} finally {
-  await browser.close();
+const response = await fetch(source, {headers:{"user-agent":"Mozilla/5.0 (compatible; FavoritesWidget/1.0)","accept":"text/html,application/xhtml+xml"},redirect:"follow",signal:AbortSignal.timeout(60000)});
+if (!response.ok) throw new Error(`MyDramaList respondió HTTP ${response.status}`);
+const html = await response.text();
+if (!html || /captcha|access denied|cloudflare/i.test(html.slice(0,12000))) throw new Error("MyDramaList bloqueó la lectura automática de la lista pública.");
+const decode = s => s.replace(/&amp;/g,"&").replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&#x([0-9a-f]+);/gi,(_,n)=>String.fromCodePoint(parseInt(n,16))).replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(Number(n))).replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();
+const items=[], seen=new Set();
+const anchorRe=/<a\b([^>]*href=["'](?:https?:\/\/www\.)?mydramalist\.com\/\d+[^"']*["'][^>]*)>([\s\S]*?)<\/a>/gi;
+for (const m of html.matchAll(anchorRe)) {
+ const attrs=m[1], body=m[2], href=attrs.match(/href=["']([^"']+)["']/i)?.[1];
+ const url=href?new URL(href,source).href.split("?")[0]:"";
+ if(!url||seen.has(url)) continue;
+ const titleAttr=attrs.match(/title=["']([^"']+)["']/i)?.[1], img=body.match(/<img\b[^>]*>/i)?.[0]||"";
+ const image=img.match(/(?:src|data-src|data-original)=["']([^"']+)["']/i)?.[1]||"", alt=img.match(/alt=["']([^"']+)["']/i)?.[1]||"";
+ const title=decode(titleAttr||alt||body);
+ if(!title||title.length<2||title.length>160) continue;
+ seen.add(url); items.push({title,url,image:image?new URL(image,source).href:""});
+ if(items.length===10) break;
 }
+if(!items.length){const pageTitle=html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]||"sin título";throw new Error(`No se encontraron títulos en la lista (página: ${decode(pageTitle)}).`);}
+await fs.mkdir("favorites",{recursive:true});
+await fs.writeFile("favorites/data.json",JSON.stringify({source,updated:new Date().toISOString().replace("T"," ").slice(0,16)+" UTC",items},null,2)+"\n");
+console.log(`Guardados ${items.length} favoritos.`);

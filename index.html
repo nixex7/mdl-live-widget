@@ -23,7 +23,6 @@
   <meta name="twitter:description" content="MyDramaList watching list with original drama posters, progress and ratings.">
   <meta name="twitter:image" content="https://nixex7.github.io/mdl-live-widget/preview.png?v=1796393147">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700;800&family=Ma+Shan+Zheng&display=swap');
     :root{
       color-scheme:light;
       --bg:#dff2ff;
@@ -35,10 +34,11 @@
       --muted:#63819a;
       --accent:#c95f69;
     }
-    *{box-sizing:border-box}
+    *{box-sizing:border-box;font-family:"Kristen ITC","Comic Sans MS",cursive!important}
+    *:before,*:after{font-family:inherit!important}
     body{
       margin:0;padding:18px;background:transparent;color:var(--ink);
-      font:18px/1.6 "Noto Serif SC",Georgia,"Times New Roman",serif;
+      font:18px/1.6 "Kristen ITC","Comic Sans MS",cursive;
     }
     .shell{
       position:relative;isolation:isolate;overflow:hidden;
@@ -80,19 +80,19 @@
       padding:0 0 20px;border-bottom:2px solid #fff;
     }
     h1{
-      margin:0;font-family:"Noto Serif SC",Georgia,"Times New Roman",serif;
-      font-family:"Ma Shan Zheng","Noto Serif SC",serif;font-size:clamp(42px,6vw,68px);line-height:1.08;
+      margin:0;font-family:"Kristen ITC","Comic Sans MS",cursive;
+      font-family:"Kristen ITC","Comic Sans MS",cursive;font-size:clamp(42px,6vw,68px);line-height:1.08;
       font-weight:700;letter-spacing:-.035em;color:#244f72;
     }
     h1 span{color:#559bc9}
     .sub{
-      margin-top:9px;font:700 14px/1.4 "Noto Serif SC",serif;
+      margin-top:9px;font:700 14px/1.4 "Kristen ITC","Comic Sans MS",cursive;
       letter-spacing:.24em;color:#63819a;
     }
     .live{
       flex:0 0 auto;white-space:nowrap;border:2px solid #fff;
       border-radius:99px;padding:8px 15px;color:#285b83;background:#ffffff8a;
-      font:700 15px/1.3 "Noto Serif SC",serif;letter-spacing:.06em;
+      font:700 15px/1.3 "Kristen ITC","Comic Sans MS",cursive;letter-spacing:.06em;
       box-shadow:0 3px 10px #477da322;
     }
     .live:before{content:"●";color:#43b987;margin-right:8px}
@@ -127,7 +127,7 @@
     }
     .mdlw-title-DvJQ2p a{color:#244f72!important}
     .mdlw-title-DvJQ2p .mdlw-ep-seen{
-      display:inline-block;padding-left:5px;color:#63819a;font:19px/1.4 "Noto Serif SC",serif;
+      display:inline-block;padding-left:5px;color:#63819a;font:19px/1.4 "Kristen ITC","Comic Sans MS",cursive;
     }
     .mdlw-star-DvJQ2p{
       width:90px;color:#b8d2e4;overflow:hidden;position:relative;
@@ -139,18 +139,18 @@
       max-width:90px;color:#e5ad58;position:absolute;overflow:hidden;top:0;left:0;
     }
     .mdlw-star-DvJQ2p .mdlw-fill-DvJQ2p:before{content:"★★★★★"}
-    .mdlw-rating-DvJQ2p{padding-left:8px;color:#285b83;font:24px/1.3 "Noto Serif SC",serif}
-    .mdlw-time-DvJQ2p{color:#63819a;font:15px/1.6 "Noto Serif SC",serif;margin-top:12px}
+    .mdlw-rating-DvJQ2p{padding-left:8px;color:#285b83;font:24px/1.3 "Kristen ITC","Comic Sans MS",cursive}
+    .mdlw-time-DvJQ2p{color:#63819a;font:15px/1.6 "Kristen ITC","Comic Sans MS",cursive;margin-top:12px}
     .mdlw-btn-DvJQ2p{
       display:block;text-align:center;background:linear-gradient(90deg,#b9e2f8,#e8f7ff);
       border:2px solid #fff;color:#285b83!important;padding:13px 18px;margin-top:18px;
-      border-radius:10px;font:700 16px/1.3 "Noto Serif SC",serif;
+      border-radius:10px;font:700 16px/1.3 "Kristen ITC","Comic Sans MS",cursive;
       box-shadow:0 4px 12px #477da322;
     }
     .foot{
       display:flex;justify-content:space-between;align-items:center;gap:12px;
       margin-top:17px;padding-top:14px;border-top:2px solid #fff;
-      color:#63819a;font:15px/1.5 "Noto Serif SC",serif;
+      color:#63819a;font:15px/1.5 "Kristen ITC","Comic Sans MS",cursive;
     }
     .foot a{color:#397da9;font-weight:700}
     @media(max-width:650px){

@@ -5,6 +5,7 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
+    # Re-capture the social preview regularly so episode progress stays current.
     - cron: "*/5 * * * *"
 
 permissions:

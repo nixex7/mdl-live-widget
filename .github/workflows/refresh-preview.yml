@@ -33,8 +33,21 @@ jobs:
           npm install --no-save playwright
           npx playwright install --with-deps chromium
 
-      - name: Capture the live widget and upscale posters
-        run: node scripts/capture-preview.mjs
+      - name: Capture the live widget and upscale posters (retry on temporary MDL failures)
+        run: |
+          success=0
+          for attempt in 1 2 3; do
+            echo "Preview capture attempt $attempt of 3"
+            if node scripts/capture-preview.mjs; then
+              success=1
+              break
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "MyDramaList did not load the list; retrying in 20 seconds..."
+              sleep 20
+            fi
+          done
+          test "$success" -eq 1
         env:
           FAL_KEY: ${{ secrets.FAL_KEY }}
 
